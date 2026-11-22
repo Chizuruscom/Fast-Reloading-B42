@@ -1,10 +1,12 @@
 {
   "Sandbox_ReloadFiveTiersB42": "Reload Five Tiers",
-  "Sandbox_ReloadFiveTiersB42_Speed": "Reloading speed",
-  "Sandbox_ReloadFiveTiersB42_Speed_tooltip": "Affects direct bullet loading, firearm magazine insertion/ejection, and loading/unloading loose magazines. Racking/bolt-cycling stays vanilla. Highest tier is a near-instant 16x animation, not a forced completion.",
+  "Sandbox_ReloadFiveTiersB42_Speed": "Reload speed (sandbox default)",
+  "Sandbox_ReloadFiveTiersB42_Speed_tooltip": "The sandbox default for single-player and the authoritative speed in multiplayer. Single-player can override it in Options > Mods or with the configured cycle key (default F9). Does not affect manual racking.",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option1": "1 - Vanilla (1x)",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option2": "2 - Faster (2x)",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option3": "3 - Fast (4x)",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option4": "4 - Very fast (8x)",
-  "Sandbox_ReloadFiveTiersB42_SpeedValues_option5": "5 - Near-instant (16x)"
+  "Sandbox_ReloadFiveTiersB42_SpeedValues_option5": "5 - Near-instant (16x)",
+  "Sandbox_ReloadFiveTiersB42_ViewpointSafeMode": "Project Viewpoint safe mode",
+  "Sandbox_ReloadFiveTiersB42_ViewpointSafeMode_tooltip": "Enabled by default. Disables this mod's reload speed boost while Project Viewpoint is active, in all camera views. Changes apply to the next reload."
 }

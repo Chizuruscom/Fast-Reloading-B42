@@ -1,10 +1,12 @@
 {
   "Sandbox_ReloadFiveTiersB42": "枪械装填五档加速",
-  "Sandbox_ReloadFiveTiersB42_Speed": "装填速度",
-  "Sandbox_ReloadFiveTiersB42_Speed_tooltip": "影响逐发装弹、枪械弹匣插拔和独立弹匣装/退弹。拉栓保持原版。第五档为16倍速接近瞬间完成，仍保留原版动画事件。",
+  "Sandbox_ReloadFiveTiersB42_Speed": "装填倍率（沙盒默认）",
+  "Sandbox_ReloadFiveTiersB42_Speed_tooltip": "单人的默认档位，也是联机服务器决定的档位。单人可在模组选项或用切档快捷键（默认 F9，可改键）另选档位。独立拉栓不加速。",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option1": "1 - 原版（1倍）",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option2": "2 - 快速（2倍）",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option3": "3 - 高速（4倍）",
   "Sandbox_ReloadFiveTiersB42_SpeedValues_option4": "4 - 极快（8倍）",
-  "Sandbox_ReloadFiveTiersB42_SpeedValues_option5": "5 - 接近瞬间（16倍）"
+  "Sandbox_ReloadFiveTiersB42_SpeedValues_option5": "5 - 接近瞬间（16倍）",
+  "Sandbox_ReloadFiveTiersB42_ViewpointSafeMode": "Project Viewpoint 安全模式",
+  "Sandbox_ReloadFiveTiersB42_ViewpointSafeMode_tooltip": "默认开启。启用 Project Viewpoint 时，所有视角均关闭本模组装填加速。更改在下一次装填生效。"
 }

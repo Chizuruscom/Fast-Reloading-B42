@@ -1,0 +1,10 @@
+{
+  "UI_ReloadFiveTiers_Name": "枪械装填五档加速",
+  "UI_ReloadFiveTiers_Speed": "单人装填档位",
+  "UI_ReloadFiveTiers_Speed_tooltip": "下一次装填生效。联机使用服务器的沙盒设置。",
+  "UI_ReloadFiveTiers_Cycle": "切换装填档位",
+  "UI_ReloadFiveTiers_Cycle_tooltip": "默认 F9。仅单人：循环切换五个档位与使用沙盒设置，下一次装填生效。",
+  "UI_ReloadFiveTiers_ActiveTier": "装填速度：%1",
+  "UI_ReloadFiveTiers_UseSandbox": "使用沙盒设置",
+  "UI_ReloadFiveTiers_SafeMode": "Viewpoint 安全模式"
+}

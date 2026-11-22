@@ -1,62 +1,105 @@
--- Reload Five Tiers (Build 42.22) - no firearm scripts, timed actions or ammo are replaced.
--- B42 reload actions (including the two magazine loops) use the ReloadSpeed animation variable.
--- Patch after VFE so that other mods can compute their base modifiers first.
+-- Modifies reload animation speed only; vanilla owns ammo, racks and world time.
 require "TimedActions/ISReloadWeaponAction"
+require "TimedActions/ISLoadBulletsInMagazine"
+require "TimedActions/ISUnloadBulletsFromMagazine"
+require "TimedActions/ISInsertMagazine"
+require "TimedActions/ISEjectMagazine"
+require "TimedActions/ISUnloadBulletsFromFirearm"
 
 ReloadFiveTiersB42 = ReloadFiveTiersB42 or {}
+local mod = ReloadFiveTiersB42
+local patches = {}
+local multipliers = { 1, 2, 4, 8, 16 }
+local actions = {
+    "ISReloadWeaponAction", "ISLoadBulletsInMagazine", "ISUnloadBulletsFromMagazine",
+    "ISInsertMagazine", "ISEjectMagazine", "ISUnloadBulletsFromFirearm"
+}
+local endings = { "stop", "perform", "complete", "serverStop" }
 
-local MULTIPLIERS = { 1, 2, 4, 8, 16 }
-
-local function multiplier()
-    local config = SandboxVars and SandboxVars.ReloadFiveTiersB42
-    local tier = config and tonumber(config.Speed) or 1
-    tier = math.floor(tier)
-    return MULTIPLIERS[tier] or 1
+local function sandboxOptions()
+    return SandboxVars and SandboxVars.ReloadFiveTiersB42
 end
 
-local function installHook()
-    if not ISReloadWeaponAction or type(ISReloadWeaponAction.setReloadSpeed) ~= "function" then
-        return
-    end
+function mod.isViewpointProtected()
+    local sandbox = sandboxOptions()
+    if sandbox and sandbox.ViewpointSafeMode == false then return false end
+    local active = getActivatedMods()
+    return active ~= nil and active:contains("Viewpoint")
+end
 
-    if ISReloadWeaponAction.setReloadSpeed == ReloadFiveTiersB42.installedHook then
-        return
+function mod.getFactor()
+    if mod.isViewpointProtected() then return 1 end
+    if not isClient() and not isServer() and mod.getLocalTier then
+        local localFactor = multipliers[mod.getLocalTier()]
+        if localFactor then return localFactor end
     end
+    local sandbox = sandboxOptions()
+    return sandbox and multipliers[tonumber(sandbox.Speed)] or 1
+end
 
-    -- A second hook around another mod's wrapper can accidentally multiply speed twice.
-    -- Install exactly once; load this mod after VFE/Post '93.
-    if ReloadFiveTiersB42.installedHook then
-        if not ReloadFiveTiersB42.reportedOverride then
-            print("[ReloadFiveTiersB42] Another mod replaced setReloadSpeed after this mod loaded. Load Reload Five Tiers last among weapon/reload mods.")
-            ReloadFiveTiersB42.reportedOverride = true
+local function readSpeed(character)
+    if not character then return nil end
+    local speed = character:getVariableFloat("ReloadSpeed", 1.0)
+    if speed > 0 and speed < math.huge then return speed end
+    return nil
+end
+
+local function restore(action)
+    local baseline, applied = action.rftBaseline, action.rftApplied
+    if not applied then return end
+    action.rftBaseline, action.rftApplied = nil, nil
+    local character = action.character
+    local current = readSpeed(character)
+    -- Leave a replacement value from another action or mod alone.
+    if current and math.abs(current - applied) <= applied * 0.00001 then
+        character:setVariable("ReloadSpeed", baseline)
+    end
+end
+
+local function patchAction(name)
+    local class = _G[name]
+    if not class or type(class.initVars) ~= "function" then return end
+    local installed = patches[name] or {}
+    patches[name] = installed
+
+    if class.initVars ~= installed.initVars then
+        local previous = class.initVars
+        local wrapped
+        wrapped = function(action, ...)
+            -- A later VFE wrapper may contain an older copy of this hook.
+            if installed.initVars ~= wrapped then return previous(action, ...) end
+            restore(action)
+            local result = previous(action, ...)
+            local factor = mod.getFactor()
+            if factor == 1 then return result end
+            local character = action.character
+            local baseline = readSpeed(character)
+            if not baseline then return result end
+            local applied = baseline * factor
+            character:setVariable("ReloadSpeed", applied)
+            action.rftBaseline, action.rftApplied = baseline, applied
+            return result
         end
-        return
+        installed.initVars, class.initVars = wrapped, wrapped
     end
 
-    local original = ISReloadWeaponAction.setReloadSpeed
-    local wrapped = function(character, rack)
-        -- Do not swallow base-game exceptions or bypass VFE's weapon-specific logic.
-        -- In particular, the bolt/rack cycle remains unchanged for MSR700-class rifles.
-        local result = original(character, rack)
-        local factor = multiplier()
-        if not rack and factor ~= 1 and character then
-            local baseSpeed = character:getVariableFloat("ReloadSpeed", 1.0)
-            if type(baseSpeed) == "number" and baseSpeed > 0 then
-                character:setVariable("ReloadSpeed", baseSpeed * factor)
+    for _, method in ipairs(endings) do
+        local previous = class[method]
+        if (previous ~= installed[method] or previous == nil)
+            and (type(previous) == "function" or method == "serverStop") then
+            local function wrapped(action, ...)
+                restore(action)
+                if previous then return previous(action, ...) end
             end
+            installed[method], class[method] = wrapped, wrapped
         end
-        return result
     end
-
-    ReloadFiveTiersB42.installedHook = wrapped
-    ISReloadWeaponAction.setReloadSpeed = wrapped
-    print("[ReloadFiveTiersB42] ReloadSpeed multiplier installed.")
 end
 
-installHook()
-if Events and Events.OnGameBoot then
-    Events.OnGameBoot.Add(installHook)
+local function install()
+    for _, name in ipairs(actions) do patchAction(name) end
 end
-if Events and Events.OnGameStart then
-    Events.OnGameStart.Add(installHook)
-end
+
+install()
+Events.OnGameBoot.Add(install)
+Events.OnGameStart.Add(install)

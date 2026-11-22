@@ -8,3 +8,10 @@ option ReloadFiveTiersB42.Speed = {
     translation = ReloadFiveTiersB42_Speed,
     valueTranslation = ReloadFiveTiersB42_SpeedValues,
 }
+
+option ReloadFiveTiersB42.ViewpointSafeMode = {
+    type = boolean,
+    default = true,
+    page = ReloadFiveTiersB42,
+    translation = ReloadFiveTiersB42_ViewpointSafeMode,
+}

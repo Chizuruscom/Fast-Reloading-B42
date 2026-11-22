@@ -1,0 +1,10 @@
+VERSION = 1,
+
+option ReloadFiveTiersB42.Speed = {
+    type = enum,
+    numValues = 5,
+    default = 1,
+    page = ReloadFiveTiersB42,
+    translation = ReloadFiveTiersB42_Speed,
+    valueTranslation = ReloadFiveTiersB42_SpeedValues,
+}

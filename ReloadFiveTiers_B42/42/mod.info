@@ -1,0 +1,5 @@
+name=Reload Five Tiers [B42.22] / 枪械装填五档加速
+id=ReloadFiveTiersB42
+modversion=0.1.0
+versionMin=42.22
+description=5 configurable reload speeds (1x/2x/4x/8x/16x). Keeps vanilla and VFE reload/animation events; no ammo, magazine or weapon overrides. Racking stays vanilla. Load after VFE and Post '93. TEST BUILD.

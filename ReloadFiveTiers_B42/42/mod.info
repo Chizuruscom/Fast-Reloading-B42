@@ -1,5 +1,5 @@
 name=Reload Five Tiers [B42.22] / 枪械装填五档加速
 id=ReloadFiveTiersB42
-modversion=0.4.1
+modversion=0.5.0
 versionMin=42.22
-description=Speeds up detachable-magazine loading, unloading, insertion and ejection. Loading or unloading rounds directly in a firearm and cycling the action keep their original timing to prevent stuck actions.
+description=Five speeds for detachable-magazine actions. An optional Java guard from GitHub also accelerates direct loading, unloading and cycling in single-player. Subscribing alone keeps those actions at their original speed.

@@ -1,10 +1,10 @@
 {
   "UI_ReloadFiveTiers_Name": "枪械装填五档加速",
   "UI_ReloadFiveTiers_Speed": "单人装填档位",
-  "UI_ReloadFiveTiers_Speed_tooltip": "只加速可拆弹匣的装弹、退弹和插拔。直接向枪内装弹、从枪内退弹及拉栓保持原速，避免动作卡住。下一次动作生效。",
+  "UI_ReloadFiveTiers_Speed_tooltip": "默认加速可拆弹匣的装卸和插拔。单人模式加载 GitHub 提供的可选 Java 保护器后，同一档位也加速枪内装退弹、上膛、拉栓和退膛。下一次动作生效。",
   "UI_ReloadFiveTiers_Cycle": "切换装填档位",
   "UI_ReloadFiveTiers_Cycle_tooltip": "默认 F9。仅单人：循环切换五个档位与使用沙盒设置，下一次装填生效。",
-  "UI_ReloadFiveTiers_ActiveTier": "弹匣动作速度：%1（枪内装退弹原速）",
+  "UI_ReloadFiveTiers_ActiveTier": "选定装填档位：%1",
   "UI_ReloadFiveTiers_UseSandbox": "使用沙盒设置",
   "UI_ReloadFiveTiers_SafeMode": "Viewpoint 安全模式"
 }

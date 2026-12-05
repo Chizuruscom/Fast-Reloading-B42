@@ -1,5 +1,5 @@
 name=Reload Five Tiers [B42.22] / 枪械装填五档加速
 id=ReloadFiveTiersB42
-modversion=0.4.0
+modversion=0.4.1
 versionMin=42.22
-description=Five reload speeds (1x/2x/4x/8x/16x). In single-player, press F9 to cycle tiers or change the speed and key in Options > Mods. Racking is not sped up. Load after VFE and other reload mods.
+description=Speeds up detachable-magazine loading, unloading, insertion and ejection. Loading or unloading rounds directly in a firearm and cycling the action keep their original timing to prevent stuck actions.

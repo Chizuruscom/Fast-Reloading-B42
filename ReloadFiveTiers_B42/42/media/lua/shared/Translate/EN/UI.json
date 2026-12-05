@@ -1,10 +1,10 @@
 {
   "UI_ReloadFiveTiers_Name": "Five-Level Firearm Reload Speed",
   "UI_ReloadFiveTiers_Speed": "Single-player reload speed",
-  "UI_ReloadFiveTiers_Speed_tooltip": "Applies to the next reload. Multiplayer uses the server's sandbox setting.",
+  "UI_ReloadFiveTiers_Speed_tooltip": "Speeds up detachable-magazine actions only. Direct firearm loading, unloading and racking keep their original timing to prevent stuck actions. Applies to the next action.",
   "UI_ReloadFiveTiers_Cycle": "Cycle reload speed",
   "UI_ReloadFiveTiers_Cycle_tooltip": "Default: F9. Cycles through five speeds and the sandbox setting in single-player. Applies to the next reload.",
-  "UI_ReloadFiveTiers_ActiveTier": "Reload speed: %1",
+  "UI_ReloadFiveTiers_ActiveTier": "Magazine speed: %1 (direct firearm reloads unchanged)",
   "UI_ReloadFiveTiers_UseSandbox": "Use sandbox settings",
   "UI_ReloadFiveTiers_SafeMode": "Viewpoint safe mode"
 }

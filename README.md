@@ -1,7 +1,7 @@
 ### Fast Reloading
 
-- Speeds up individual round loading, magazine insertion and removal, and loading or unloading rounds from magazines.
-- Bolt cycling and chambering animations are not sped up.
+- Speeds up loading or unloading detachable magazines and inserting or removing them.
+- Directly loading or unloading rounds in a firearm, bolt cycling, and chambering keep their original timing to prevent stuck actions.
 - Press `F9` to cycle through speed levels. The new level will appear above your character's head and take effect the next time you reload. You can change the hotkey or save your preferred speed for single-player in **Options → Mods → Five-Level Firearm Reload Speed**, without leaving your game. In multiplayer, the speed is controlled by the server's sandbox settings.
 
 Supports five speed levels:

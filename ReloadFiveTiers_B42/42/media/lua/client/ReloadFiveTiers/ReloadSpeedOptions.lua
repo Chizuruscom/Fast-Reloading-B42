@@ -28,7 +28,8 @@ local function onKeyPressed(key)
     if mod.isViewpointProtected() then
         label = label .. " (" .. getText("UI_ReloadFiveTiers_SafeMode") .. ")"
     end
-    HaloTextHelper.addText(player, label)
+    -- Replace the current overhead note instead of queuing every intermediate tier.
+    player:setHaloNote(label, 255, 255, 255, 120)
     print("[ReloadFiveTiersB42] " .. label)
 end
 

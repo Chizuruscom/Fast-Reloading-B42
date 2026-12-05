@@ -1,4 +1,5 @@
--- Modifies reload animation speed only; vanilla owns ammo, racks and world time.
+-- Local safety build: only detachable-magazine actions are accelerated.
+-- Bullet-fed firearms and racking keep their original animation event timing.
 require "TimedActions/ISReloadWeaponAction"
 require "TimedActions/ISLoadBulletsInMagazine"
 require "TimedActions/ISUnloadBulletsFromMagazine"
@@ -11,8 +12,8 @@ local mod = ReloadFiveTiersB42
 local patches = {}
 local multipliers = { 1, 2, 4, 8, 16 }
 local actions = {
-    "ISReloadWeaponAction", "ISLoadBulletsInMagazine", "ISUnloadBulletsFromMagazine",
-    "ISInsertMagazine", "ISEjectMagazine", "ISUnloadBulletsFromFirearm"
+    "ISLoadBulletsInMagazine", "ISUnloadBulletsFromMagazine",
+    "ISInsertMagazine", "ISEjectMagazine"
 }
 local endings = { "stop", "perform", "complete", "serverStop" }
 

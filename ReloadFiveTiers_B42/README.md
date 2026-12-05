@@ -1,14 +1,14 @@
 ### Fast Reloading
 
 - Subscribing on Steam or installing the Lua ZIP speeds up loading or unloading detachable magazines and inserting or removing them. Direct firearm loading, unloading, and cycling retain their original timing.
-- The optional [Java timing guard](https://github.com/Chizuruscom/Fast-Reloading-B42/tree/main/java-guard) also enables faster direct loading, unloading, chambering, racking, and clearing the chamber in single-player. **Subscribing alone does not install this guard.**
+- For faster direct loading, unloading, chambering, and racking in single-player, install the optional [Java timing guard](https://github.com/Chizuruscom/Fast-Reloading-B42/tree/main/java-guard). Subscribing alone does not install it.
 - Press `F9` to cycle through speed levels. The new level will appear above your character's head and take effect the next time you reload. You can change the hotkey or save your preferred speed for single-player in **Options → Mods → Five-Level Firearm Reload Speed**, without leaving your game. In multiplayer, the speed is controlled by the server's sandbox settings.
 
 Supports five speed levels:
 
 **1× Vanilla → 2× Fast → 4× Faster → 8× Very Fast → 16× Near-Instant**
 
-The experimental Java mode was verified on **Windows / Build 42.22.2 in single-player at 8×**, including an additional simulated 1.5× speed modifier on the MSR7T. Other tiers in Java mode, multiplayer Java behavior, and arbitrary firearm-mod combinations were not independently verified. The Lua-only mode remains available without changing startup options.
+If you also use **Alt+Tab Fix**, keep its Steam launch options unchanged. Add the Java guard only to `ProjectZomboid64.json` as shown in the [setup guide](https://github.com/Chizuruscom/Fast-Reloading-B42/tree/main/java-guard), then launch normally from Steam.
 
 ### Mod Compatibility
 
